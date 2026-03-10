@@ -1,0 +1,30 @@
+info:
+  name: List extra fields
+  type: http
+  seq: 11
+  tags:
+    - Visits
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v1/accounts/extra-fields/"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: List of extra fields
+    request:
+      url: "{{baseUrl}}/v1/accounts/extra-fields/"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

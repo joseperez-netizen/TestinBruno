@@ -1,0 +1,38 @@
+info:
+  name: Delete delivery issue
+  type: http
+  seq: 10
+  tags:
+    - Invoices
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/v1/accounting/invoices/delivery-issues/:delivery_issue_id/"
+  params:
+    - name: delivery_issue_id
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 204 Response
+    description: Delivery issue deleted
+    request:
+      url: "{{baseUrl}}/v1/accounting/invoices/delivery-issues/:delivery_issue_id/"
+      method: DELETE
+      params:
+        - name: delivery_issue_id
+          value: ""
+          type: path
+    response:
+      status: 204
+      statusText: No Content
+      body:
+        type: text
+        data: ""

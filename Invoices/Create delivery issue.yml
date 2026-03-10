@@ -1,0 +1,44 @@
+info:
+  name: Create delivery issue
+  type: http
+  seq: 8
+  tags:
+    - Invoices
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/accounting/invoices/delivery-issues/"
+  body:
+    type: json
+    data: |-
+      {
+        "title": "issue title",
+        "description": "dog does not allow entrance"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: Delivery issue created
+    request:
+      url: "{{baseUrl}}/v1/accounting/invoices/delivery-issues/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "title": "issue title",
+            "description": "dog does not allow entrance"
+          }
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""

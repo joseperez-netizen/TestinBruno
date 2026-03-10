@@ -1,0 +1,32 @@
+info:
+  name: Query visit extra field values
+  type: http
+  seq: 19
+  tags:
+    - Datamart
+
+http:
+  method: GET
+  url: "{{baseUrl}}/datamart/v1/visits_extrafieldvalues"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Visit extra field values
+    request:
+      url: "{{baseUrl}}/datamart/v1/visits_extrafieldvalues"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

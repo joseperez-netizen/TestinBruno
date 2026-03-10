@@ -1,0 +1,58 @@
+info:
+  name: Update vehicle (partial)
+  type: http
+  seq: 4
+  tags:
+    - Vehicles
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/routes/vehicles/:vehicle_id/"
+  params:
+    - name: vehicle_id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Camión-1-Updated",
+        "extra_properties": {
+          "insurance_number": "INS-456",
+          "new_property": "new_value"
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Vehicle updated
+    request:
+      url: "{{baseUrl}}/v1/routes/vehicles/:vehicle_id/"
+      method: PATCH
+      params:
+        - name: vehicle_id
+          value: ""
+          type: path
+      body:
+        type: json
+        data: |-
+          {
+            "name": "Camión-1-Updated",
+            "extra_properties": {
+              "insurance_number": "INS-456",
+              "new_property": "new_value"
+            }
+          }
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

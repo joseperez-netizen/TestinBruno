@@ -1,0 +1,32 @@
+info:
+  name: Query accounts
+  type: http
+  seq: 21
+  tags:
+    - Datamart
+
+http:
+  method: GET
+  url: "{{baseUrl}}/datamart/v1/accounts"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Accounts data
+    request:
+      url: "{{baseUrl}}/datamart/v1/accounts"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

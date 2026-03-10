@@ -1,0 +1,32 @@
+info:
+  name: Query visit tags
+  type: http
+  seq: 18
+  tags:
+    - Datamart
+
+http:
+  method: GET
+  url: "{{baseUrl}}/datamart/v1/visits_tags"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Visit tags
+    request:
+      url: "{{baseUrl}}/datamart/v1/visits_tags"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

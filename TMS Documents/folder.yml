@@ -1,0 +1,7 @@
+info:
+  name: TMS Documents
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

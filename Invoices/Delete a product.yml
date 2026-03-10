@@ -1,0 +1,38 @@
+info:
+  name: Delete a product
+  type: http
+  seq: 13
+  tags:
+    - Invoices
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/v1/accounting/products/:product_id/"
+  params:
+    - name: product_id
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 204 Response
+    description: Product deleted
+    request:
+      url: "{{baseUrl}}/v1/accounting/products/:product_id/"
+      method: DELETE
+      params:
+        - name: product_id
+          value: ""
+          type: path
+    response:
+      status: 204
+      statusText: No Content
+      body:
+        type: text
+        data: ""

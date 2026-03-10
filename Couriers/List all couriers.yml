@@ -1,0 +1,30 @@
+info:
+  name: List all couriers
+  type: http
+  seq: 2
+  tags:
+    - Couriers
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v1/accounts/couriers/"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: List of couriers
+    request:
+      url: "{{baseUrl}}/v1/accounts/couriers/"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

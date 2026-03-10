@@ -1,0 +1,44 @@
+info:
+  name: Update vehicle (complete)
+  type: http
+  seq: 5
+  tags:
+    - Vehicles
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/v1/routes/vehicles/:vehicle_id/"
+  params:
+    - name: vehicle_id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: "{}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Vehicle updated
+    request:
+      url: "{{baseUrl}}/v1/routes/vehicles/:vehicle_id/"
+      method: PUT
+      params:
+        - name: vehicle_id
+          value: ""
+          type: path
+      body:
+        type: json
+        data: "{}"
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

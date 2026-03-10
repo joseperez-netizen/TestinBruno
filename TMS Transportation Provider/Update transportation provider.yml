@@ -1,0 +1,44 @@
+info:
+  name: Update transportation provider
+  type: http
+  seq: 4
+  tags:
+    - TMS Transportation Provider
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/tms/api/v1/transportation-providers/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: "{}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Provider updated
+    request:
+      url: "{{baseUrl}}/tms/api/v1/transportation-providers/:id"
+      method: PUT
+      params:
+        - name: id
+          value: ""
+          type: path
+      body:
+        type: json
+        data: "{}"
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

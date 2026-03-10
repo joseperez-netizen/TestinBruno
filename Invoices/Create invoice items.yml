@@ -1,0 +1,62 @@
+info:
+  name: Create invoice items
+  type: http
+  seq: 6
+  tags:
+    - Invoices
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/accounting/invoices/:invoice_id/items/"
+  params:
+    - name: invoice_id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      [
+        {
+          "title": "a good item"
+        },
+        {
+          "reference": "new reference",
+          "title": "a not so good item"
+        }
+      ]
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: Items created
+    request:
+      url: "{{baseUrl}}/v1/accounting/invoices/:invoice_id/items/"
+      method: POST
+      params:
+        - name: invoice_id
+          value: ""
+          type: path
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "title": "a good item"
+            },
+            {
+              "reference": "new reference",
+              "title": "a not so good item"
+            }
+          ]
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""

@@ -1,0 +1,30 @@
+info:
+  name: List all skills
+  type: http
+  seq: 1
+  tags:
+    - Skills
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v1/routes/skills/"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: List of skills
+    request:
+      url: "{{baseUrl}}/v1/routes/skills/"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

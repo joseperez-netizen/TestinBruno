@@ -1,0 +1,44 @@
+info:
+  name: Create custom client property
+  type: http
+  seq: 6
+  tags:
+    - Clients
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/planner/client-properties/"
+  body:
+    type: json
+    data: |-
+      {
+        "label": "cliente_properties_integer",
+        "type": "int"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: Property created
+    request:
+      url: "{{baseUrl}}/v1/planner/client-properties/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "label": "cliente_properties_integer",
+            "type": "int"
+          }
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""

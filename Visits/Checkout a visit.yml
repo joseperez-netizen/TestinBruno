@@ -1,0 +1,59 @@
+info:
+  name: Checkout a visit
+  type: http
+  seq: 10
+  tags:
+    - Visits
+    - Checkout Process
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/mobile/visit/:visit_id/checkout/"
+  params:
+    - name: visit_id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "status": "completed",
+        "checkout_time": "2024-04-24 13:24:53",
+        "checkout_latitude": -12.105513,
+        "checkout_longitude": -76.965618,
+        "checkout_comment": "everything was OK"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Visit checked out
+    request:
+      url: "{{baseUrl}}/v1/mobile/visit/:visit_id/checkout/"
+      method: POST
+      params:
+        - name: visit_id
+          value: ""
+          type: path
+      body:
+        type: json
+        data: |-
+          {
+            "status": "completed",
+            "checkout_time": "2024-04-24 13:24:53",
+            "checkout_latitude": -12.105513,
+            "checkout_longitude": -76.965618,
+            "checkout_comment": "everything was OK"
+          }
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

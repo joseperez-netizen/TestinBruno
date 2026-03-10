@@ -1,0 +1,38 @@
+info:
+  name: Delete route properties
+  type: http
+  seq: 4
+  tags:
+    - Route Properties
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/v1/routes/routes-properties/:route_id"
+  params:
+    - name: route_id
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 204 Response
+    description: Properties deleted
+    request:
+      url: "{{baseUrl}}/v1/routes/routes-properties/:route_id"
+      method: DELETE
+      params:
+        - name: route_id
+          value: ""
+          type: path
+    response:
+      status: 204
+      statusText: No Content
+      body:
+        type: text
+        data: ""

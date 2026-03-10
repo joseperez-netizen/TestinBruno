@@ -1,0 +1,38 @@
+info:
+  name: Unblock a vehicle
+  type: http
+  seq: 2
+  tags:
+    - TMS Vehicle Blocking
+
+http:
+  method: POST
+  url: "{{baseUrl}}/tms/api/v1/vehicles/:vehicle_id/unblock"
+  params:
+    - name: vehicle_id
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Vehicle unblocked
+    request:
+      url: "{{baseUrl}}/tms/api/v1/vehicles/:vehicle_id/unblock"
+      method: POST
+      params:
+        - name: vehicle_id
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

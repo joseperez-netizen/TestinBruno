@@ -1,0 +1,38 @@
+info:
+  name: List visits by route
+  type: http
+  seq: 4
+  tags:
+    - Routes
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v1/plans/routes/:plan_id/visits/"
+  params:
+    - name: plan_id
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: List of visits for the route
+    request:
+      url: "{{baseUrl}}/v1/plans/routes/:plan_id/visits/"
+      method: GET
+      params:
+        - name: plan_id
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

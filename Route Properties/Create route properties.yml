@@ -1,0 +1,46 @@
+info:
+  name: Create route properties
+  type: http
+  seq: 5
+  tags:
+    - Route Properties
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/routes/routes-properties/"
+  body:
+    type: json
+    data: |-
+      {
+        "route": "3d20088b-02b8-456b-80f9-ecfa8dbf27d6",
+        "color": null,
+        "is_start_blocked": false
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: Properties created
+    request:
+      url: "{{baseUrl}}/v1/routes/routes-properties/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "route": "3d20088b-02b8-456b-80f9-ecfa8dbf27d6",
+            "color": null,
+            "is_start_blocked": false
+          }
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""

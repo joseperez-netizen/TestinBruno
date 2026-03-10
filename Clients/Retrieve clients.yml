@@ -1,0 +1,47 @@
+info:
+  name: Retrieve clients
+  type: http
+  seq: 2
+  tags:
+    - Clients
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v1/accounts/clients/"
+  params:
+    - name: key
+      value: ""
+      type: query
+      description: Client key to filter
+      disabled: true
+  auth: inherit
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://127.0.0.1:8000
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: List of clients
+    request:
+      url: "{{baseUrl}}/v1/accounts/clients/"
+      method: GET
+      params:
+        - name: key
+          value: ""
+          type: query
+          description: Client key to filter
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

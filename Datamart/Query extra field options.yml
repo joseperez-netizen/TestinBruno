@@ -1,0 +1,32 @@
+info:
+  name: Query extra field options
+  type: http
+  seq: 6
+  tags:
+    - Datamart
+
+http:
+  method: GET
+  url: "{{baseUrl}}/datamart/v1/extrafieldoptions"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Extra field options
+    request:
+      url: "{{baseUrl}}/datamart/v1/extrafieldoptions"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

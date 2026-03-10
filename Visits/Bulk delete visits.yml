@@ -1,0 +1,48 @@
+info:
+  name: Bulk delete visits
+  type: http
+  seq: 7
+  tags:
+    - Visits
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/bulk/delete/visits/"
+  body:
+    type: json
+    data: |-
+      {
+        "visits": [
+          525687653,
+          52561111
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Visits deleted
+    request:
+      url: "{{baseUrl}}/v1/bulk/delete/visits/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "visits": [
+              525687653,
+              52561111
+            ]
+          }
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

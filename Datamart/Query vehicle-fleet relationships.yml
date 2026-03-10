@@ -1,0 +1,32 @@
+info:
+  name: Query vehicle-fleet relationships
+  type: http
+  seq: 9
+  tags:
+    - Datamart
+
+http:
+  method: GET
+  url: "{{baseUrl}}/datamart/v1/vehicles_fleets"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Vehicle-fleet relationships
+    request:
+      url: "{{baseUrl}}/datamart/v1/vehicles_fleets"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

@@ -1,0 +1,50 @@
+info:
+  name: "Step 4: Store pictures"
+  type: http
+  seq: 3
+  tags:
+    - Checkout Process
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/routes/visits/multiple/pictures/"
+  body:
+    type: multipart-form
+    data:
+      - name: visits
+        type: text
+        value: ""
+        description: JSON array of visit IDs
+      - name: image
+        type: file
+        value: []
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Pictures stored
+    request:
+      url: "{{baseUrl}}/v1/routes/visits/multiple/pictures/"
+      method: POST
+      body:
+        type: multipart-form
+        data:
+          - name: visits
+            type: text
+            value: ""
+            description: JSON array of visit IDs
+          - name: image
+            type: file
+            value: []
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

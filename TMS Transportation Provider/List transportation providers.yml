@@ -1,0 +1,30 @@
+info:
+  name: List transportation providers
+  type: http
+  seq: 2
+  tags:
+    - TMS Transportation Provider
+
+http:
+  method: GET
+  url: "{{baseUrl}}/tms/api/v1/transportation-providers/"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: List of providers
+    request:
+      url: "{{baseUrl}}/tms/api/v1/transportation-providers/"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

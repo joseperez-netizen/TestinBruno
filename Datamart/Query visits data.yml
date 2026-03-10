@@ -1,0 +1,56 @@
+info:
+  name: Query visits data
+  type: http
+  seq: 1
+  tags:
+    - Datamart
+
+http:
+  method: GET
+  url: "{{baseUrl}}/datamart/v1/visits"
+  params:
+    - name: limit
+      value: "500"
+      type: query
+    - name: offset
+      value: "0"
+      type: query
+    - name: select
+      value: ""
+      type: query
+      description: Comma-separated list of fields, e.g. id,address
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Visits data
+    request:
+      url: "{{baseUrl}}/datamart/v1/visits"
+      method: GET
+      params:
+        - name: limit
+          value: "500"
+          type: query
+        - name: offset
+          value: "0"
+          type: query
+        - name: select
+          value: ""
+          type: query
+          description: Comma-separated list of fields, e.g. id,address
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

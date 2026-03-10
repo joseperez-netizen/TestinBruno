@@ -1,0 +1,7 @@
+info:
+  name: Route Properties
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

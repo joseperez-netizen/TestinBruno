@@ -1,0 +1,52 @@
+info:
+  name: Update route properties
+  type: http
+  seq: 2
+  tags:
+    - Route Properties
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/v1/routes/routes-properties/:route_id"
+  params:
+    - name: route_id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "color": "#D50000",
+        "is_start_blocked": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Properties updated
+    request:
+      url: "{{baseUrl}}/v1/routes/routes-properties/:route_id"
+      method: PUT
+      params:
+        - name: route_id
+          value: ""
+          type: path
+      body:
+        type: json
+        data: |-
+          {
+            "color": "#D50000",
+            "is_start_blocked": true
+          }
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

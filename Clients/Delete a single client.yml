@@ -1,0 +1,38 @@
+info:
+  name: Delete a single client
+  type: http
+  seq: 5
+  tags:
+    - Clients
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/v1/accounts/clients/:client_id/"
+  params:
+    - name: client_id
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 204 Response
+    description: Client deleted
+    request:
+      url: "{{baseUrl}}/v1/accounts/clients/:client_id/"
+      method: DELETE
+      params:
+        - name: client_id
+          value: ""
+          type: path
+    response:
+      status: 204
+      statusText: No Content
+      body:
+        type: text
+        data: ""

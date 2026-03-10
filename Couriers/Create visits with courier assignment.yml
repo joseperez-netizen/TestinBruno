@@ -1,0 +1,54 @@
+info:
+  name: Create visits with courier assignment
+  type: http
+  seq: 6
+  tags:
+    - Couriers
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/routes/visits/couriers/"
+  body:
+    type: json
+    data: |-
+      [
+        {
+          "title": "Visit Alpha",
+          "address": "123 Baker St, London",
+          "latitude": "51.5237",
+          "longitude": "-0.1585",
+          "planned_date": "2025-07-10"
+        }
+      ]
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: Visits created (assignment happens in background)
+    request:
+      url: "{{baseUrl}}/v1/routes/visits/couriers/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "title": "Visit Alpha",
+              "address": "123 Baker St, London",
+              "latitude": "51.5237",
+              "longitude": "-0.1585",
+              "planned_date": "2025-07-10"
+            }
+          ]
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""

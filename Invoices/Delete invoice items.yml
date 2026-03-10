@@ -1,0 +1,38 @@
+info:
+  name: Delete invoice items
+  type: http
+  seq: 7
+  tags:
+    - Invoices
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/v1/accounting/invoices/:invoice_id/items/"
+  params:
+    - name: invoice_id
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 204 Response
+    description: Items deleted
+    request:
+      url: "{{baseUrl}}/v1/accounting/invoices/:invoice_id/items/"
+      method: DELETE
+      params:
+        - name: invoice_id
+          value: ""
+          type: path
+    response:
+      status: 204
+      statusText: No Content
+      body:
+        type: text
+        data: ""

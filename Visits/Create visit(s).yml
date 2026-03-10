@@ -1,0 +1,107 @@
+info:
+  name: Create visit(s)
+  type: http
+  seq: 1
+  tags:
+    - Visits
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/routes/visits/"
+  body:
+    type: json
+    data: |-
+      [
+        {
+          "title": "SimpliRoute3",
+          "address": "vespucio norte 22, las condes",
+          "load": 39,
+          "load_2": 100,
+          "duration": "00:10:00",
+          "planned_date": "2016-06-30",
+          "items": [
+            {
+              "title": "Items Test 1",
+              "load": 10,
+              "load_2": 0.01,
+              "reference": "test_reference_1",
+              "quantity_planned": 1
+            }
+          ]
+        }
+      ]
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: Visit(s) created successfully
+    request:
+      url: "{{baseUrl}}/v1/routes/visits/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "title": "SimpliRoute3",
+              "address": "vespucio norte 22, las condes",
+              "load": 39,
+              "load_2": 100,
+              "duration": "00:10:00",
+              "planned_date": "2016-06-30",
+              "items": [
+                {
+                  "title": "Items Test 1",
+                  "load": 10,
+                  "load_2": 0.01,
+                  "reference": "test_reference_1",
+                  "quantity_planned": 1
+                }
+              ]
+            }
+          ]
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""
+  - name: 400 Response
+    description: Invalid parameters
+    request:
+      url: "{{baseUrl}}/v1/routes/visits/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "title": "SimpliRoute3",
+              "address": "vespucio norte 22, las condes",
+              "load": 39,
+              "load_2": 100,
+              "duration": "00:10:00",
+              "planned_date": "2016-06-30",
+              "items": [
+                {
+                  "title": "Items Test 1",
+                  "load": 10,
+                  "load_2": 0.01,
+                  "reference": "test_reference_1",
+                  "quantity_planned": 1
+                }
+              ]
+            }
+          ]
+    response:
+      status: 400
+      statusText: Bad Request
+      body:
+        type: text
+        data: ""

@@ -1,0 +1,42 @@
+info:
+  name: Update clients
+  type: http
+  seq: 3
+  tags:
+    - Clients
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/v1/accounts/clients/"
+  body:
+    type: json
+    data: |-
+      [
+        {}
+      ]
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Clients updated
+    request:
+      url: "{{baseUrl}}/v1/accounts/clients/"
+      method: PUT
+      body:
+        type: json
+        data: |-
+          [
+            {}
+          ]
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

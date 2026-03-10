@@ -1,0 +1,48 @@
+info:
+  name: Bulk search route properties
+  type: http
+  seq: 6
+  tags:
+    - Route Properties
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/routes/routes-properties/bulk-search/"
+  body:
+    type: json
+    data: |-
+      {
+        "route_ids": [
+          "da6c3bac-898d-4343-8b05-5b80f2d7c26a",
+          "3d20088b-02b8-456b-80f9-ecfa8dbf27d6"
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Properties for multiple routes
+    request:
+      url: "{{baseUrl}}/v1/routes/routes-properties/bulk-search/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "route_ids": [
+              "da6c3bac-898d-4343-8b05-5b80f2d7c26a",
+              "3d20088b-02b8-456b-80f9-ecfa8dbf27d6"
+            ]
+          }
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

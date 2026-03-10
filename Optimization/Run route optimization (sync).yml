@@ -1,0 +1,106 @@
+info:
+  name: Run route optimization (sync)
+  type: http
+  seq: 1
+  tags:
+    - Optimization
+
+http:
+  method: POST
+  url: "{{baseUrl}}/vrp/optimize/sync"
+  body:
+    type: json
+    data: |-
+      {
+        "vehicles": [
+          {
+            "ident": "Vehicle 1",
+            "location_start": {
+              "ident": "warehouse A",
+              "lat": -33.4233926,
+              "lon": -70.6104996
+            },
+            "location_end": {
+              "ident": "warehouse C",
+              "lat": -33.4233926,
+              "lon": -70.6104996
+            },
+            "capacity": 3500,
+            "shift_start": "9:00",
+            "shift_end": "22:00",
+            "skills": []
+          }
+        ],
+        "nodes": [
+          {
+            "ident": "El Salto 4875",
+            "lat": -33.3887,
+            "lon": -70.62304,
+            "window_start": "09:00",
+            "window_end": "17:00",
+            "duration": 15
+          }
+        ],
+        "balance": true,
+        "all_vehicles": false,
+        "single_tour": true,
+        "fmv": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Optimization result
+    request:
+      url: "{{baseUrl}}/vrp/optimize/sync"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "vehicles": [
+              {
+                "ident": "Vehicle 1",
+                "location_start": {
+                  "ident": "warehouse A",
+                  "lat": -33.4233926,
+                  "lon": -70.6104996
+                },
+                "location_end": {
+                  "ident": "warehouse C",
+                  "lat": -33.4233926,
+                  "lon": -70.6104996
+                },
+                "capacity": 3500,
+                "shift_start": "9:00",
+                "shift_end": "22:00",
+                "skills": []
+              }
+            ],
+            "nodes": [
+              {
+                "ident": "El Salto 4875",
+                "lat": -33.3887,
+                "lon": -70.62304,
+                "window_start": "09:00",
+                "window_end": "17:00",
+                "duration": 15
+              }
+            ],
+            "balance": true,
+            "all_vehicles": false,
+            "single_tour": true,
+            "fmv": 1
+          }
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

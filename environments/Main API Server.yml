@@ -1,0 +1,4 @@
+name: Main API Server
+variables:
+  - name: baseUrl
+    value: https://api.simpliroute.com

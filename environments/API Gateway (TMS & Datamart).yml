@@ -1,0 +1,4 @@
+name: API Gateway (TMS & Datamart)
+variables:
+  - name: baseUrl
+    value: https://api-gateway.simpliroute.com

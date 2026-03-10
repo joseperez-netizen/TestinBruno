@@ -1,0 +1,50 @@
+info:
+  name: Partial update route properties
+  type: http
+  seq: 3
+  tags:
+    - Route Properties
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/routes/routes-properties/:route_id"
+  params:
+    - name: route_id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "is_start_blocked": false
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Properties partially updated
+    request:
+      url: "{{baseUrl}}/v1/routes/routes-properties/:route_id"
+      method: PATCH
+      params:
+        - name: route_id
+          value: ""
+          type: path
+      body:
+        type: json
+        data: |-
+          {
+            "is_start_blocked": false
+          }
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

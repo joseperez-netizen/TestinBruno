@@ -1,0 +1,56 @@
+info:
+  name: Assign transportation providers to vehicles
+  type: http
+  seq: 6
+  tags:
+    - TMS Transportation Provider
+
+http:
+  method: POST
+  url: "{{baseUrl}}/tms/api/v1/vehicles/transportation-providers"
+  body:
+    type: json
+    data: |-
+      [
+        {
+          "vehicle_id": 2,
+          "transportation_provider_id": "14383454-keur-64f7-232e-901434a8f5ga"
+        },
+        {
+          "vehicle_id": 3,
+          "transportation_provider_id": "42383454-ba4a-4ff7-b52e-90544e8f5e44"
+        }
+      ]
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Assigned successfully
+    request:
+      url: "{{baseUrl}}/tms/api/v1/vehicles/transportation-providers"
+      method: POST
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "vehicle_id": 2,
+              "transportation_provider_id": "14383454-keur-64f7-232e-901434a8f5ga"
+            },
+            {
+              "vehicle_id": 3,
+              "transportation_provider_id": "42383454-ba4a-4ff7-b52e-90544e8f5e44"
+            }
+          ]
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

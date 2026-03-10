@@ -1,0 +1,71 @@
+info:
+  name: Create or update a document (upsert)
+  type: http
+  seq: 1
+  tags:
+    - TMS Documents
+
+http:
+  method: POST
+  url: "{{baseUrl}}/tms/api/v1/documents/"
+  body:
+    type: multipart-form
+    data:
+      - name: data
+        type: text
+        value: ""
+        description: JSON string with document metadata
+      - name: files
+        type: file
+        value: []
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Document updated
+    request:
+      url: "{{baseUrl}}/tms/api/v1/documents/"
+      method: POST
+      body:
+        type: multipart-form
+        data:
+          - name: data
+            type: text
+            value: ""
+            description: JSON string with document metadata
+          - name: files
+            type: file
+            value: []
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""
+  - name: 201 Response
+    description: Document created
+    request:
+      url: "{{baseUrl}}/tms/api/v1/documents/"
+      method: POST
+      body:
+        type: multipart-form
+        data:
+          - name: data
+            type: text
+            value: ""
+            description: JSON string with document metadata
+          - name: files
+            type: file
+            value: []
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""

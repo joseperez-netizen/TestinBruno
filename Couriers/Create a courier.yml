@@ -1,0 +1,68 @@
+info:
+  name: Create a courier
+  type: http
+  seq: 1
+  tags:
+    - Couriers
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/accounts/couriers/"
+  body:
+    type: json
+    data: |-
+      {
+        "trade_name": "FedEx Courier",
+        "contact_person": "John Doe",
+        "contact_email": "courier@example.com",
+        "phone_number": "+56912345678, +56987654321"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: Courier created
+    request:
+      url: "{{baseUrl}}/v1/accounts/couriers/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "trade_name": "FedEx Courier",
+            "contact_person": "John Doe",
+            "contact_email": "courier@example.com",
+            "phone_number": "+56912345678, +56987654321"
+          }
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""
+  - name: 403 Response
+    description: Not admin or add-on disabled
+    request:
+      url: "{{baseUrl}}/v1/accounts/couriers/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "trade_name": "FedEx Courier",
+            "contact_person": "John Doe",
+            "contact_email": "courier@example.com",
+            "phone_number": "+56912345678, +56987654321"
+          }
+    response:
+      status: 403
+      statusText: Forbidden
+      body:
+        type: text
+        data: ""

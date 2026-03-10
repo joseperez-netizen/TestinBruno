@@ -1,0 +1,65 @@
+info:
+  name: Create transportation provider
+  type: http
+  seq: 1
+  tags:
+    - TMS Transportation Provider
+
+http:
+  method: POST
+  url: "{{baseUrl}}/tms/api/v1/transportation-providers/"
+  body:
+    type: json
+    data: |-
+      {
+        "trade_name": "FEDEX",
+        "status": "active",
+        "contact_person": "Doe Dawson"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: Provider created
+    request:
+      url: "{{baseUrl}}/tms/api/v1/transportation-providers/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "trade_name": "FEDEX",
+            "status": "active",
+            "contact_person": "Doe Dawson"
+          }
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""
+  - name: 422 Response
+    description: Validation error
+    request:
+      url: "{{baseUrl}}/tms/api/v1/transportation-providers/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "trade_name": "FEDEX",
+            "status": "active",
+            "contact_person": "Doe Dawson"
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      body:
+        type: text
+        data: ""

@@ -1,0 +1,52 @@
+info:
+  name: Update document expiration date
+  type: http
+  seq: 2
+  tags:
+    - TMS Documents
+
+http:
+  method: POST
+  url: "{{baseUrl}}/tms/api/v1/documents/:document_id"
+  params:
+    - name: document_id
+      value: ""
+      type: path
+  body:
+    type: multipart-form
+    data:
+      - name: data
+        type: text
+        value: ""
+        description: JSON string with expiration_date field
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Expiration date updated
+    request:
+      url: "{{baseUrl}}/tms/api/v1/documents/:document_id"
+      method: POST
+      params:
+        - name: document_id
+          value: ""
+          type: path
+      body:
+        type: multipart-form
+        data:
+          - name: data
+            type: text
+            value: ""
+            description: JSON string with expiration_date field
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

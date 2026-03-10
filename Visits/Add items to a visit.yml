@@ -1,0 +1,62 @@
+info:
+  name: Add items to a visit
+  type: http
+  seq: 8
+  tags:
+    - Visits
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/routes/visits/:visit_id/items"
+  params:
+    - name: visit_id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      [
+        {
+          "title": "items en pancho",
+          "status": "pending",
+          "load": 1000,
+          "load_3": 5,
+          "quantity_planned": 4
+        }
+      ]
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: Items added
+    request:
+      url: "{{baseUrl}}/v1/routes/visits/:visit_id/items"
+      method: POST
+      params:
+        - name: visit_id
+          value: ""
+          type: path
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "title": "items en pancho",
+              "status": "pending",
+              "load": 1000,
+              "load_3": 5,
+              "quantity_planned": 4
+            }
+          ]
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""

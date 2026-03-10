@@ -1,0 +1,50 @@
+info:
+  name: "Step 1: Start a route"
+  type: http
+  seq: 1
+  tags:
+    - Checkout Process
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/events/register/"
+  body:
+    type: json
+    data: |-
+      {
+        "date_time": "2024-04-24T14:20:45.446Z",
+        "latitude": "-0.346644",
+        "longitude": "-78.455834",
+        "route_id": "24b87d96-813e-4176-a85b-d72171160000",
+        "type": "ROUTE_STARTED"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Route started
+    request:
+      url: "{{baseUrl}}/v1/events/register/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "date_time": "2024-04-24T14:20:45.446Z",
+            "latitude": "-0.346644",
+            "longitude": "-78.455834",
+            "route_id": "24b87d96-813e-4176-a85b-d72171160000",
+            "type": "ROUTE_STARTED"
+          }
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

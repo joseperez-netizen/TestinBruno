@@ -1,0 +1,32 @@
+info:
+  name: Query seller-visit relationships
+  type: http
+  seq: 27
+  tags:
+    - Datamart
+
+http:
+  method: GET
+  url: "{{baseUrl}}/datamart/v1/sellers_visits"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Seller-visit relationships
+    request:
+      url: "{{baseUrl}}/datamart/v1/sellers_visits"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

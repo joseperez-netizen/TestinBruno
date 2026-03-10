@@ -1,0 +1,38 @@
+info:
+  name: List vehicles with routes for a date
+  type: http
+  seq: 3
+  tags:
+    - Routes
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v1/plans/:planned_date/vehicles/"
+  params:
+    - name: planned_date
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: List of vehicles with routes
+    request:
+      url: "{{baseUrl}}/v1/plans/:planned_date/vehicles/"
+      method: GET
+      params:
+        - name: planned_date
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

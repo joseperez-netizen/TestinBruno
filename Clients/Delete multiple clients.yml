@@ -1,0 +1,44 @@
+info:
+  name: Delete multiple clients
+  type: http
+  seq: 4
+  tags:
+    - Clients
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/v1/accounts/clients/"
+  body:
+    type: json
+    data: |-
+      [
+        827374,
+        929382
+      ]
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 204 Response
+    description: Clients deleted
+    request:
+      url: "{{baseUrl}}/v1/accounts/clients/"
+      method: DELETE
+      body:
+        type: json
+        data: |-
+          [
+            827374,
+            929382
+          ]
+    response:
+      status: 204
+      statusText: No Content
+      body:
+        type: text
+        data: ""

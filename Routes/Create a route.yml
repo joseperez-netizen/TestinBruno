@@ -1,0 +1,64 @@
+info:
+  name: Create a route
+  type: http
+  seq: 1
+  tags:
+    - Routes
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/routes/routes/"
+  body:
+    type: json
+    data: |-
+      {
+        "vehicle": 377658,
+        "driver": 118553,
+        "planned_date": "2025-01-27",
+        "estimated_time_start": "00:00:00",
+        "estimated_time_end": "00:00:00",
+        "location_start_address": "Av. Nicolás de Piérola 797-705, Lima 15001",
+        "location_start_latitude": "-12.050577",
+        "location_start_longitude": "-77.036330",
+        "location_end_address": "Av. Abancay 202-252, Lima 15001",
+        "location_end_latitude": "-12.046734",
+        "location_end_longitude": "-77.026171",
+        "plan": "308f1bc7-b37d-4d30-846f-0ee599ba6b43"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: Route created
+    request:
+      url: "{{baseUrl}}/v1/routes/routes/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "vehicle": 377658,
+            "driver": 118553,
+            "planned_date": "2025-01-27",
+            "estimated_time_start": "00:00:00",
+            "estimated_time_end": "00:00:00",
+            "location_start_address": "Av. Nicolás de Piérola 797-705, Lima 15001",
+            "location_start_latitude": "-12.050577",
+            "location_start_longitude": "-77.036330",
+            "location_end_address": "Av. Abancay 202-252, Lima 15001",
+            "location_end_latitude": "-12.046734",
+            "location_end_longitude": "-77.026171",
+            "plan": "308f1bc7-b37d-4d30-846f-0ee599ba6b43"
+          }
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""

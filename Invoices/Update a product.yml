@@ -1,0 +1,50 @@
+info:
+  name: Update a product
+  type: http
+  seq: 12
+  tags:
+    - Invoices
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/accounting/products/:product_id/"
+  params:
+    - name: product_id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "title": "new title"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Product updated
+    request:
+      url: "{{baseUrl}}/v1/accounting/products/:product_id/"
+      method: PATCH
+      params:
+        - name: product_id
+          value: ""
+          type: path
+      body:
+        type: json
+        data: |-
+          {
+            "title": "new title"
+          }
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

@@ -1,0 +1,31 @@
+opencollection: 1.0.0
+
+info:
+  name: SimpliRoute API
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  auth:
+    type: apikey
+    key: Authorization
+    value: "{{apiKey}}"
+    placement: header
+  variables:
+    - name: apiKey
+      value: Token 2c8032c9a5492a1ded5ab8ee28a552a517bc7292
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

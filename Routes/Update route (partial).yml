@@ -1,0 +1,50 @@
+info:
+  name: Update route (partial)
+  type: http
+  seq: 2
+  tags:
+    - Routes
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/routes/routes/:route_id/"
+  params:
+    - name: route_id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "reference": "Cronin Group"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Route updated
+    request:
+      url: "{{baseUrl}}/v1/routes/routes/:route_id/"
+      method: PATCH
+      params:
+        - name: route_id
+          value: ""
+          type: path
+      body:
+        type: json
+        data: |-
+          {
+            "reference": "Cronin Group"
+          }
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

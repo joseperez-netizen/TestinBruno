@@ -1,0 +1,78 @@
+info:
+  name: Create a vehicle
+  type: http
+  seq: 1
+  tags:
+    - Vehicles
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/routes/vehicles/"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Camión-1",
+        "capacity": 1000,
+        "default_driver": null,
+        "location_start_address": "1 Calle A, Guatemala City, Guatemala",
+        "location_end_address": "1 Calle A, Guatemala City, Guatemala",
+        "location_start_latitude": "14.582131",
+        "location_start_longitude": "-90.487034",
+        "location_end_latitude": "14.582131",
+        "location_end_longitude": "-90.487034",
+        "skills": [],
+        "capacity2": "1",
+        "capacity3": "1",
+        "reference_id": "12AB",
+        "license_plate": "ABCD",
+        "extra_properties": {
+          "insurance_number": "INS-123",
+          "maintenance_date": "2024-12-31",
+          "color": "red"
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: Vehicle created
+    request:
+      url: "{{baseUrl}}/v1/routes/vehicles/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "name": "Camión-1",
+            "capacity": 1000,
+            "default_driver": null,
+            "location_start_address": "1 Calle A, Guatemala City, Guatemala",
+            "location_end_address": "1 Calle A, Guatemala City, Guatemala",
+            "location_start_latitude": "14.582131",
+            "location_start_longitude": "-90.487034",
+            "location_end_latitude": "14.582131",
+            "location_end_longitude": "-90.487034",
+            "skills": [],
+            "capacity2": "1",
+            "capacity3": "1",
+            "reference_id": "12AB",
+            "license_plate": "ABCD",
+            "extra_properties": {
+              "insurance_number": "INS-123",
+              "maintenance_date": "2024-12-31",
+              "color": "red"
+            }
+          }
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""

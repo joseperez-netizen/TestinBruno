@@ -1,0 +1,64 @@
+info:
+  name: Create client(s)
+  type: http
+  seq: 1
+  tags:
+    - Clients
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/accounts/clients/"
+  body:
+    type: json
+    data: |-
+      [
+        {
+          "key": "8ede248f-8f2c-4f64-8f82-e25ec097f565",
+          "title": "Torp, Lindgren and Bosco",
+          "address": "8223 Langworth Creek",
+          "latitude": -33.464115,
+          "longitude": -70.652859,
+          "load": 1,
+          "duration": "00:00:10",
+          "contact_name": "Dell",
+          "contact_phone": "721-922-0694",
+          "contact_email": "Melody37@example.org"
+        }
+      ]
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: Clients created
+    request:
+      url: "{{baseUrl}}/v1/accounts/clients/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "key": "8ede248f-8f2c-4f64-8f82-e25ec097f565",
+              "title": "Torp, Lindgren and Bosco",
+              "address": "8223 Langworth Creek",
+              "latitude": -33.464115,
+              "longitude": -70.652859,
+              "load": 1,
+              "duration": "00:00:10",
+              "contact_name": "Dell",
+              "contact_phone": "721-922-0694",
+              "contact_email": "Melody37@example.org"
+            }
+          ]
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""

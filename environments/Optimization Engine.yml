@@ -1,0 +1,4 @@
+name: Optimization Engine
+variables:
+  - name: baseUrl
+    value: http://optimizer.simpliroute.com

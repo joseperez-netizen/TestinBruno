@@ -1,0 +1,100 @@
+info:
+  name: Create a plan
+  type: http
+  seq: 1
+  tags:
+    - Plans
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/plans/create-plan/"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Plan created through API 2022-09-02 12:55:18",
+        "start_date": "2022-09-02",
+        "end_date": "2022-09-02",
+        "routes": [
+          {
+            "driver": "183371",
+            "vehicle": "288202",
+            "planned_date": "2022-09-02",
+            "estimated_time_start": "08:00:00",
+            "estimated_time_end": "08:38:00",
+            "request_status": "created",
+            "location_start_address": "Av. San Borja Sur 486",
+            "location_start_latitude": -12.101389,
+            "location_start_longitude": -77.004534,
+            "location_end_address": "Av. San Borja Sur 486",
+            "location_end_latitude": -12.101389,
+            "location_end_longitude": -77.004534,
+            "visits": [
+              {
+                "title": "Order 1234",
+                "address": "Jirón Vesalio 252, San Borja",
+                "latitude": -12.105329,
+                "longitude": -77.005524,
+                "order": 1,
+                "planned_date": "2022-09-02",
+                "request_status": "created"
+              }
+            ]
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: Plan created
+    request:
+      url: "{{baseUrl}}/v1/plans/create-plan/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "name": "Plan created through API 2022-09-02 12:55:18",
+            "start_date": "2022-09-02",
+            "end_date": "2022-09-02",
+            "routes": [
+              {
+                "driver": "183371",
+                "vehicle": "288202",
+                "planned_date": "2022-09-02",
+                "estimated_time_start": "08:00:00",
+                "estimated_time_end": "08:38:00",
+                "request_status": "created",
+                "location_start_address": "Av. San Borja Sur 486",
+                "location_start_latitude": -12.101389,
+                "location_start_longitude": -77.004534,
+                "location_end_address": "Av. San Borja Sur 486",
+                "location_end_latitude": -12.101389,
+                "location_end_longitude": -77.004534,
+                "visits": [
+                  {
+                    "title": "Order 1234",
+                    "address": "Jirón Vesalio 252, San Borja",
+                    "latitude": -12.105329,
+                    "longitude": -77.005524,
+                    "order": 1,
+                    "planned_date": "2022-09-02",
+                    "request_status": "created"
+                  }
+                ]
+              }
+            ]
+          }
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""

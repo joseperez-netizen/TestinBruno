@@ -1,0 +1,32 @@
+info:
+  name: Query invoice items
+  type: http
+  seq: 24
+  tags:
+    - Datamart
+
+http:
+  method: GET
+  url: "{{baseUrl}}/datamart/v1/invoiceitems"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Invoice items
+    request:
+      url: "{{baseUrl}}/datamart/v1/invoiceitems"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""

@@ -1,0 +1,52 @@
+info:
+  name: Create a webhook
+  type: http
+  seq: 1
+  tags:
+    - Webhooks
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/addons/webhooks/"
+  body:
+    type: json
+    data: |-
+      {
+        "webhook": "visit_checkout_detailed",
+        "url": "https://webhook.site/your-webhook-url",
+        "headers": {
+          "Content-Type": "application/json",
+          "Forward-To": "https://webhook.site/your-webhook-url"
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: Webhook created
+    request:
+      url: "{{baseUrl}}/v1/addons/webhooks/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "webhook": "visit_checkout_detailed",
+            "url": "https://webhook.site/your-webhook-url",
+            "headers": {
+              "Content-Type": "application/json",
+              "Forward-To": "https://webhook.site/your-webhook-url"
+            }
+          }
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""

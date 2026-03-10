@@ -1,0 +1,58 @@
+info:
+  name: Create a user
+  type: http
+  seq: 2
+  tags:
+    - Users
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/accounts/drivers/"
+  body:
+    type: json
+    data: |-
+      [
+        {
+          "username": "testtest2",
+          "name": "Conductor 1",
+          "phone": "",
+          "email": "",
+          "is_admin": false,
+          "password": "driver",
+          "is_driver": true
+        }
+      ]
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 201 Response
+    description: User created
+    request:
+      url: "{{baseUrl}}/v1/accounts/drivers/"
+      method: POST
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "username": "testtest2",
+              "name": "Conductor 1",
+              "phone": "",
+              "email": "",
+              "is_admin": false,
+              "password": "driver",
+              "is_driver": true
+            }
+          ]
+    response:
+      status: 201
+      statusText: Created
+      body:
+        type: text
+        data: ""
